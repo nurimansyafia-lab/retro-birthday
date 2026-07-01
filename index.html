@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro B-Day Console</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- MAIN CONSOLE -->
+        <div class="console-box" id="main-console">
+            <div class="console-header">
+                <span class="indicator"><span class="dot"></span> POWER</span>
+                <span class="brand">B-DAY BOY</span>
+            </div>
+            
+            <div class="screen-border">
+                <div class="screen-content">
+                    <div class="bday-text">HAPPY B-DAY!</div>
+                    <div class="cake-icon">🎂</div>
+                    <h2>Happy Birthday</h2>
+                    <div class="screen-footer">
+                        <span>DOT MATRIX WITH STEREO SOUND</span>
+                        <span>❤️ BATTERY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-buttons">
+                <button class="btn btn-pink" onclick="openModal('modal-message')">MESSAGE</button>
+                <button class="btn btn-purple" onclick="openModal('modal-gallery')">GALLERY</button>
+                <button class="btn btn-blue" onclick="playMusic()">MUSIC</button>
+                <button class="btn btn-green" onclick="openModal('modal-tetris')">TETRIS</button>
+            </div>
+
+            <div class="controls-row">
+                <div class="d-pad">
+                    <div class="pad-btn up" id="phone-up">↑</div>
+                    <div class="pad-row">
+                        <div class="pad-btn left" id="phone-left">←</div>
+                        <div class="pad-btn center">❤️</div>
+                        <div class="pad-btn right" id="phone-right">→</div>
+                    </div>
+                    <div class="pad-btn down" id="phone-down">↓</div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn-round" id="phone-b">B</button>
+                    <button class="btn-round" id="phone-a">A</button>
+                </div>
+            </div>
+
+            <div class="system-buttons">
+                <button class="btn-oval">SELECT</button>
+                <button class="btn-oval">START</button>
+            </div>
+        </div>
+
+        <!-- MODAL: MESSAGE -->
+        <div class="modal-box hidden" id="modal-message">
+            <div class="modal-header">
+                <span>💖 MESSAGE</span>
+                <button class="close-btn" onclick="closeModal('modal-message')">×</button>
+            </div>
+            <div class="modal-body scrollable">
+                <p><strong>Hi Ibuuuuu 💗</strong></p>
+                <p>Selamat Hari Jadi Ibuuuuu,Semoga dimurahkan rezeki dan panjang umur,Terima Kasih selalu jaga kakak dana adik .Semoga ibu ditempatkan di syurgaaa</p>
+                <p>Sorry klau kakak byk buat ibu sedih,risau dan marah. HEHE... saja nk dgr ibu bebel an mna tau nnti rinduuuuu.</p>
+                <p>Jaga Diri baik-baik tauuuu. Don't forget to have funnnnnn</p>
+                <p>Semoga ibu dpt semua kebahagiaan di dunia dan di Akhiratttt🥺🥺</p>
+                <p>MUAHHHHH TERIMA KASIHHHH IBUUUU.I LOPE YOUUU.Tetris tu boleh main tau hehehe💖💖</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-pink" onclick="closeModal('modal-message')">KEMBALI</button>
+                <button class="btn btn-purple">SELANJUTNYA</button>
+            </div>
+        </div>
+
+        <!-- MODAL: GALLERY -->
+        <div class="modal-box hidden" id="modal-gallery">
+            <div class="modal-header">
+                <span>💖 GALLERY</span>
+                <button class="close-btn" onclick="closeModal('modal-gallery')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="photobox-title">💝 PHOTOBOX 💝</div>
+                <div class="status-bar">🎉 PHOTO STRIP COMPLETE! 🎉</div>
+                
+                <div class="photo-container">
+                    <img src="img/johor.jfif" alt="Birthday Memories" class="photostrip-img">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-pink">CETAK LAGI</button>
+                <button class="btn btn-purple" onclick="closeModal('modal-gallery')">KEMBALI</button>
+            </div>
+        </div>
+
+        <!-- MODAL: TETRIS -->
+        <div class="modal-box hidden" id="modal-tetris">
+            <div class="modal-header">
+                <span>💖 TETRIS</span>
+                <button class="close-btn" onclick="closeModal('modal-tetris')">×</button>
+            </div>
+            <div class="tetris-stats">
+                <span>SCORE: <span id="tetris-score">0</span></span>
+                <span>LINES: <span id="tetris-lines">0</span></span>
+            </div>
+            <div class="modal-body tetris-layout">
+                <div class="game-board-wrapper">
+                    <canvas id="tetris-canvas" width="200" height="400"></canvas>
+                    <div id="game-over-screen" class="hidden">
+                        <p>GAME OVER</p>
+                        <button class="btn btn-pink" onclick="restartTetris()">MAIN SEMULA</button>
+                    </div>
+                </div>
+                <div class="side-panel">
+                    <div class="controls-guide">
+                        <p><strong>CONTROLS</strong></p>
+                        <p>← → BERGERAK</p>
+                        <p>↑ PUTAR BLOK</p>
+                        <p>↓ TURUN LAJU</p>
+                        <p>SPACE JATUH TERUS</p>
+                    </div>
+                    <div class="heart-pixel">💖</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-pink" id="pause-btn" onclick="togglePauseTetris()">PAUSE</button>
+                <button class="btn btn-purple" onclick="closeModal('modal-tetris')">KEMBALI</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
